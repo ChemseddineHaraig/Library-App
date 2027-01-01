@@ -3,10 +3,87 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css.css" />
-    <title>Libray-App</title>
+    <link rel="stylesheet" href="css/css2.css" />
+    <!-- Font awesome icons library -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <!-- Reboto Font from google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Library-App</title>
   </head>
   <body>
+    <header>
+      <h1>My Library</h1>
+      <ul class="contact-info">
+        <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><a href="tel:+213000000000">+213 000 000 000</a></li>
+      </ul>
+    </header>
+    <nav>
+      <div>
+        <input type="radio" name="checked" id="all" checked />
+        <label for="all">All Books</label>
+      </div>
+      <div>
+        <input type="radio" name="checked" id="read" />
+        <label for="read">Read</label>
+      </div>
+      <div>
+        <input type="radio" name="checked" id="unread" />
+        <label for="unread">UnRead</label>
+      </div>
+      <div>
+        <input type="radio" name="checked" id="favorite" />
+
+        <label for="favorite">
+          <i class="fa-solid fa-star"></i> My Favorite</label
+        >
+      </div>
+    </nav>
+
+    <main>
+      <div class="container">
+        <div class="book">
+          <div class="poster">
+            <img
+              src="imgs/brothers-karamzov.jpeg"
+              alt="brothers-karamzov-poster"
+            />
+          </div>
+          <p class="title">
+            Brothers karamzov <span class="by">By</span
+            ><span><i>Fyodor Dostoevsky</i></span>
+          </p>
+        </div>
+        <div class="book">
+          <div class="poster">
+            <img
+              src="imgs/brothers-karamzov.jpeg"
+              alt="brothers-karamzov-poster"
+            />
+          </div>
+          <p class="title">
+            Brothers karamzov <span class="by">By</span><i>Fyodor Dostoevsky</i>
+          </p>
+        </div>
+
+        <button>
+          <i class="fa-solid fa-circle-plus"></i>
+          <p>Add book</p>
+        </button>
+      </div>
+    </main>
+    <dialog id="demo">
+      <h2>Hello</h2>
+      <form method="dialog">
+        <button>Close</button>
+      </form>
+    </dialog>
+    <button commandfor="demo" command="show-modal">Open</button>
     <script src="js.js"></script>
   </body>
 </html>

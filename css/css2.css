@@ -1,0 +1,210 @@
+:root {
+  --primary: #673ab7;
+  --primary-dark: #3f2178;
+  --page: #f3f1f8;
+  --surface: #ffffff;
+  --text: #221b33;
+  --muted: #6b6480;
+  --star: #ffc94d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  color: var(--text);
+  background: var(--page);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 2rem;
+  background: var(--surface);
+  border-bottom: 4px solid var(--primary);
+}
+
+h1 {
+  font-size: 2rem;
+  color: var(--primary-dark);
+}
+
+.contact-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.contact-info a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.contact-info a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+/* Sidebar filters */
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.5rem 1rem;
+  background: var(--primary-dark);
+  color: white;
+}
+
+nav div {
+  position: relative;
+}
+
+/* Hide the radio circle but keep it usable with the keyboard */
+nav input {
+  position: absolute;
+  opacity: 0;
+}
+
+nav label {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+nav label:hover {
+  background: var(--primary);
+}
+
+nav input:checked + label {
+  background: var(--surface);
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+nav input:focus-visible + label {
+  outline: 3px solid var(--star);
+}
+
+nav .fa-star {
+  color: var(--star);
+  margin-right: 0.4rem;
+}
+
+/* Books */
+main {
+  padding: 2rem;
+}
+
+main .container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 2rem 1.5rem;
+  align-items: start;
+}
+
+.poster {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 3px 10px 10px 3px;
+  box-shadow: 0 8px 18px rgb(34 27 51 / 0.25);
+  transition: transform 0.2s;
+}
+
+.book:hover .poster {
+  transform: translateY(-6px);
+}
+
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  margin-top: 0.8rem;
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.title .by {
+  display: none;
+}
+
+.title span,
+.title i {
+  display: block;
+  font-family: "Roboto", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* Add book button */
+main button {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  font: inherit;
+  color: var(--primary);
+  background: transparent;
+  border: 2px dashed var(--primary);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+main button i {
+  font-size: 2.5rem;
+}
+
+main button:hover {
+  background: var(--primary);
+  color: white;
+}
+
+main button:focus-visible {
+  outline: 3px solid var(--primary-dark);
+  outline-offset: 3px;
+}
+
+/* Small screens */
+@media (max-width: 650px) {
+  body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr;
+  }
+
+  nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster {
+    transition: none;
+  }
+}
